@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2025 YB 연말결산</title>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", sans-serif;
+      background: #ffffff;
+      color: #111111;
+    }
+    .page {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 16px 80px;
+    }
+    @media (min-width: 960px) {
+      .page {
+        padding: 40px 0 80px;
+      }
+    }
+
+    /* HERO */
+    .hero-topline {
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: #888888;
+      margin-bottom: 8px;
+    }
+    .hero-title {
+      text-align: center;
+      font-size: 32px;
+      font-weight: 800;
+      margin: 0 0 4px;
+    }
+    .hero-sub {
+      text-align: center;
+      font-size: 12px;
+      color: #666666;
+      margin: 0 0 24px;
+    }
+    .hero-image {
+      width: 100%;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #111;
+      margin-bottom: 32px;
+    }
+    .hero-image img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* SECTION TITLES */
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .section-sub {
+      font-size: 12px;
+      color: #777777;
+      margin: 0 0 16px;
+    }
+
+    /* HIGHLIGHTS CARDS */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .highlight-card {
+      border-radius: 16px;
+      border: 1px solid #e5e5e5;
+      padding: 16px;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .highlight-label-kr {
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .highlight-label-en {
+      font-size: 11px;
+      color: #999999;
+    }
+    .highlight-input {
+      margin-top: 4px;
+      border-radius: 10px;
+      border: 1px solid #e5e5e5;
+      padding: 6px 8px;
+      font-size: 12px;
+      resize: vertical;
+      min-height: 40px;
+      background: #ffffff;
+    }
+
+    .btn-row {
+      margin: 12px 0 24px;
+      display: flex;
+      justify-content: center;
+    }
+    .btn-primary {
+      border: none;
+      outline: none;
+      padding: 10px 24px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #000000;
+      color: #ffffff;
+    }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+    .status-text {
+      text-align: center;
+      font-size: 11px;
+      color: #666666;
+      min-height: 16px;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #eeeeee;
+      margin: 40px 0;
+    }
+
+    /* MONTHLY BEST SHOT */
+    .monthly-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+      margin-bottom: 12px;
+    }
+    @media (min-width: 900px) {
+      .monthly-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+    .month-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .month-drop {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 16px;
+      background: #f5f5f5;
+      border: 1px solid #eeeeee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .month-drop span.plus {
+      font-size: 32px;
+      color: #dddddd;
+      position: absolute;
+      z-index: 1;
+    }
+    .month-preview {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .month-name {
+      font-size: 11px;
+      color: #555555;
+    }
+    .month-input {
+      display: none;
+    }
+
+    /* CANVAS PREVIEW */
+    .canvas-section {
+      margin-top: 32px;
+    }
+    .canvas-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    canvas {
+      max-width: 100%;
+      border-radius: 16px;
+      border: 1px solid #eeeeee;
+      margin-bottom: 8px;
+      display: none;
+    }
+    .download-link {
+      display: inline-block;
+      font-size: 12px;
+      color: #2563eb;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HERO -->
+    <div class="hero-topline">YB를 사랑한 YBEEZ들을 위한</div>
+    <h1 class="hero-title">2025 와이비 연말결산</h1>
+    <p class="hero-sub">wrap-up of this year with YB</p>
+    <div class="hero-image">
+      <!-- 여기에 원하는 히어로 이미지를 파일로 두고 src 바꿔주세요 -->
+      <img src="hero.jpg" alt="YB Hero Image (replace hero.jpg)" />
+    </div>
+
+    <!-- HIGHLIGHTS -->
+    <section>
+      <h2 class="section-title">Highlights</h2>
+      <p class="section-sub">올해의 하이라이트 정리</p>
+
+      <div class="highlights-grid" id="highlightsGrid">
+        <!-- 카드 7개: JS에서도 이 순서를 그대로 사용 -->
+        <div class="highlight-card">
+          <div class="highlight-label-kr">올해의 최애곡</div>
+          <div class="highlight-label-en">Favorite Song of the Year</div>
+          <textarea class="highlight-input" id="q0"></textarea>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-label-kr">올해 최고의 공연</div>
+          <div class="highlight-label-en">Favorite Show of the Year</div>
+          <textarea class="highlight-input" id="q1"></textarea>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-label-kr">올해의 굿즈</div>
+          <div class="highlight-label-en">Best Merch of the Year</div>
+          <textarea class="highlight-input" id="q2"></textarea>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-label-kr">올해 최고의 콘텐츠</div>
+          <div class="highlight-label-en">Best Content of the Year</div>
+          <textarea class="highlight-input" id="q3"></textarea>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-label-kr">올해 최고의 순간</div>
+          <div class="highlight-label-en">Best Moment of the Year</div>
+          <textarea class="highlight-input" id="q4"></textarea>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-label-kr">2025년의 YB에게</div>
+          <div class="highlight-label-en">A Letter to YB of 2025</div>
+          <textarea class="highlight-input" id="q5"></textarea>
+        </div>
+        <div class="highlight-card">
+          <div class="highlight-label-kr">2026년의 YB에게</div>
+          <div class="highlight-label-en">A Letter to YB of 2026</div>
+          <textarea class="highlight-input" id="q6"></textarea>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnHighlight" class="btn-primary">
+          이미지로 저장하기
+        </button>
+      </div>
+      <div id="statusHighlight" class="status-text"></div>
+    </section>
+
+    <hr />
+
+    <!-- MONTHLY BEST SHOT -->
+    <section>
+      <h2 class="section-title">Best Shot of the Month</h2>
+      <p class="section-sub">월별 베스트샷</p>
+
+      <div class="monthly-grid" id="monthlyGrid"></div>
+
+      <div class="btn-row">
+        <button id="btnMonthly" class="btn-primary">
+          이미지로 저장하기
+        </button>
+      </div>
+      <div id="statusMonthly" class="status-text"></div>
+    </section>
+
+    <!-- CANVAS PREVIEW AREA -->
+    <section class="canvas-section">
+      <div class="canvas-title">연말결산 하이라이트 이미지 미리보기</div>
+      <canvas id="highlightCanvas"></canvas>
+      <a id="downloadHighlight" class="download-link" href="#" download="yb-2025-highlight.png" style="display:none;">
+        PNG 다운로드
+      </a>
+    </section>
+
+    <section class="canvas-section">
+      <div class="canvas-title">월별 베스트샷 이미지 미리보기</div>
+      <canvas id="monthlyCanvas"></canvas>
+      <a id="downloadMonthly" class="download-link" href="#" download="yb-2025-monthly.png" style="display:none;">
+        PNG 다운로드
+      </a>
+    </section>
+  </div>
+
+  <script>
+    /* 공통 텍스트 줄바꿈 함수 */
+    function wrapText(ctx, text, maxWidth, font) {
+      ctx.font = font;
+      const words = text.split(/(\s+)/);
+      const lines = [];
+      let line = "";
+
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i];
+        const width = ctx.measureText(testLine).width;
+        if (width > maxWidth && line !== "") {
+          lines.push(line.trim());
+          line = words[i].trimStart();
+        } else {
+          line = testLine;
+        }
+      }
+      if (line.trim() !== "") lines.push(line.trim());
+      return lines;
+    }
+
+    /* =========================
+       HIGHLIGHT IMAGE (이미지1)
+       ========================= */
+    const highlightCanvas = document.getElementById("highlightCanvas");
+    const hCtx = highlightCanvas.getContext("2d");
+    const btnHighlight = document.getElementById("btnHighlight");
+    const statusHighlight = document.getElementById("statusHighlight");
+    const downloadHighlight = document.getElementById("downloadHighlight");
+
+    const highlightTitles = [
+      "올해의 최애곡",
+      "올해 최고의 공연",
+      "올해 최고의 콘텐츠",
+      "올해 최고의 순간",
+      "올해의 굿즈",
+      "2025년의 YB에게",
+      "2026년의 YB에게",
+    ];
+
+    // 카드별 배치/색 정보 (디자인 참고해서 대략 맞춤)
+    const highlightBlocks = [
+      { // 0: top full
+        x: 60, y: 260, w: 960, h: 250, color: "#000000", index: 0
+      },
+      { // 1: row1 left
+        x: 60, y: 540, w: 465, h: 260, color: "#f3f3f3", index: 1
+      },
+      { // 2: row1 right
+        x: 555, y: 540, w: 465, h: 420, color: "#000000", index: 2
+      },
+      { // 3: row2 left
+        x: 60, y: 820, w: 465, h: 420, color: "#000000", index: 3
+      },
+      { // 4: row2 right
+        x: 555, y: 990, w: 465, h: 250, color: "#f3f3f3", index: 4
+      },
+      { // 5: row3 left
+        x: 60, y: 1270, w: 465, h: 260, color: "#f3f3f3", index: 5
+      },
+      { // 6: row3 right
+        x: 555, y: 1270, w: 465, h: 260, color: "#000000", index: 6
+      },
+    ];
+
+    function generateHighlightImage() {
+      statusHighlight.textContent = "이미지 생성 중...";
+      btnHighlight.disabled = true;
+      downloadHighlight.style.display = "none";
+
+      const width = 1080;
+      const height = 1920;
+      highlightCanvas.width = width;
+      highlightCanvas.height = height;
+
+      // 배경 흰색
+      hCtx.fillStyle = "#ffffff";
+      hCtx.fillRect(0, 0, width, height);
+
+      // 타이틀
+      hCtx.textAlign = "center";
+      hCtx.textBaseline = "alphabetic";
+      hCtx.fillStyle = "#111111";
+
+      hCtx.font = "bold 32px system-ui";
+      hCtx.fillText("YBEEZ들을 위한", width / 2, 120);
+
+      hCtx.font = "bold 72px system-ui";
+      hCtx.fillText("2025 YB 연말결산", width / 2, 210);
+
+      hCtx.textAlign = "left";
+
+      // 블록들
+      highlightBlocks.forEach((block) => {
+        const { x, y, w, h, color, index } = block;
+        // 배경
+        hCtx.fillStyle = color;
+        hCtx.fillRect(x, y, w, h);
+
+        // 테두리
+        hCtx.lineWidth = 2;
+        hCtx.strokeStyle = "#000000";
+        hCtx.strokeRect(x, y, w, h);
+
+        const isDark = color === "#000000";
+        const titleColor = isDark ? "#ffffff" : "#111111";
+        const textColor = isDark ? "#f5f5f5" : "#222222";
+
+        // 제목
+        hCtx.fillStyle = titleColor;
+        hCtx.font = "bold 22px system-ui";
+        hCtx.fillText(highlightTitles[index], x + 20, y + 32);
+
+        // 내용
+        const answerEl = document.getElementById("q" + index);
+        const text = (answerEl && answerEl.value.trim()) || "";
+        if (text) {
+          const maxWidth = w - 40;
+          let startY = y + 60;
+
+          hCtx.fillStyle = textColor;
+          hCtx.font = "16px system-ui";
+          const lines = wrapText(hCtx, text, maxWidth, hCtx.font);
+          lines.slice(0, 10).forEach((line) => {
+            hCtx.fillText(line, x + 20, startY);
+            startY += 22;
+          });
+        }
+      });
+
+      highlightCanvas.style.display = "block";
+      const dataUrl = highlightCanvas.toDataURL("image/png");
+      downloadHighlight.href = dataUrl;
+      downloadHighlight.style.display = "inline-block";
+
+      statusHighlight.textContent = "완료! 아래 PNG 다운로드 버튼을 눌러 저장하세요.";
+      btnHighlight.disabled = false;
+    }
+
+    btnHighlight.addEventListener("click", generateHighlightImage);
+
+    /* =========================
+       MONTHLY IMAGE (이미지2)
+       ========================= */
+    const monthlyCanvas = document.getElementById("monthlyCanvas");
+    const mCtx = monthlyCanvas.getContext("2d");
+    const btnMonthly = document.getElementById("btnMonthly");
+    const statusMonthly = document.getElementById("statusMonthly");
+    const downloadMonthly = document.getElementById("downloadMonthly");
+
+    const months = [
+      "January","February","March",
+      "April","May","June",
+      "July","August","September",
+      "October","November","December"
+    ];
+
+    const monthlyGrid = document.getElementById("monthlyGrid");
+    const monthFiles = new Array(12).fill(null);
+
+    // 파일 → 이미지 로더
+    function loadImageFromFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = reject;
+          img.src = event.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // 업로드 UI 생성
+    months.forEach((name, idx) => {
+      const card = document.createElement("div");
+      card.className = "month-card";
+
+      const label = document.createElement("label");
+      label.className = "month-drop";
+      label.htmlFor = "monthInput" + idx;
+
+      const plus = document.createElement("span");
+      plus.className = "plus";
+      plus.textContent = "+";
+      label.appendChild(plus);
+
+      const preview = document.createElement("img");
+      preview.className = "month-preview";
+      preview.id = "preview" + idx;
+      label.appendChild(preview);
+
+      const input = document.createElement("input");
+      input.type = "file";
+      input.accept = "image/*";
+      input.id = "monthInput" + idx;
+      input.className = "month-input";
+
+      input.addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) {
+          monthFiles[idx] = null;
+          preview.src = "";
+          preview.style.display = "none";
+          return;
+        }
+        monthFiles[idx] = file;
+
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          preview.src = event.target.result;
+          preview.style.display = "block";
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const caption = document.createElement("div");
+      caption.className = "month-name";
+      caption.textContent = name;
+
+      card.appendChild(label);
+      card.appendChild(input);
+      card.appendChild(caption);
+      monthlyGrid.appendChild(card);
+    });
+
+    async function generateMonthlyImage() {
+      statusMonthly.textContent = "이미지 생성 중...";
+      btnMonthly.disabled = true;
+      downloadMonthly.style.display = "none";
+
+      const width = 1080;
+      const height = 1920;
+      monthlyCanvas.width = width;
+      monthlyCanvas.height = height;
+
+      // 배경 흰색
+      mCtx.fillStyle = "#ffffff";
+      mCtx.fillRect(0, 0, width, height);
+
+      // 타이틀
+      mCtx.textAlign = "center";
+      mCtx.textBaseline = "alphabetic";
+      mCtx.fillStyle = "#111111";
+
+      mCtx.font = "bold 32px system-ui";
+      mCtx.fillText("YBEEZ들을 위한", width / 2, 120);
+
+      mCtx.font = "bold 72px system-ui";
+      mCtx.fillText("2025 YB 연말결산", width / 2, 210);
+
+      mCtx.textAlign = "left";
+
+      // 그리드 레이아웃 (3x4)
+      const marginX = 60;
+      const marginTop = 320;
+      const marginBottom = 80;
+      const cols = 3;
+      const rows = 4;
+      const gutter = 20;
+
+      const contentWidth = width - marginX * 2;
+      const colW = (contentWidth - gutter * (cols - 1)) / cols;
+
+      const contentHeight = height - marginTop - marginBottom;
+      const rowH = (contentHeight - gutter * (rows - 1)) / rows;
+
+      const headerH = 60; // 검정 바
+      const bodyH = rowH - headerH;
+
+      for (let i = 0; i < 12; i++) {
+        const row = Math.floor(i / cols);
+        const col = i % cols;
+
+        const x = marginX + col * (colW + gutter);
+        const y = marginTop + row * (rowH + gutter);
+
+        // 상단 검정 바
+        mCtx.fillStyle = "#000000";
+        mCtx.fillRect(x, y, colW, headerH);
+
+        mCtx.fillStyle = "#ffffff";
+        mCtx.font = "bold 22px system-ui";
+        mCtx.textBaseline = "middle";
+        mCtx.fillText(months[i], x + 16, y + headerH / 2);
+
+        // 이미지 영역 배경
+        const imgY = y + headerH;
+        mCtx.fillStyle = "#f3f3f3";
+        mCtx.fillRect(x, imgY, colW, bodyH);
+
+        const file = monthFiles[i];
+        if (file) {
+          try {
+            const img = await loadImageFromFile(file);
+            const iw = img.width;
+            const ih = img.height;
+            const scale = Math.min(colW / iw, bodyH / ih);
+            const drawW = iw * scale;
+            const drawH = ih * scale;
+            const dx = x + (colW - drawW) / 2;
+            const dy = imgY + (bodyH - drawH) / 2;
+            mCtx.drawImage(img, dx, dy, drawW, drawH);
+          } catch (err) {
+            console.error(err);
+          }
+        }
+      }
+
+      monthlyCanvas.style.display = "block";
+      const dataUrl = monthlyCanvas.toDataURL("image/png");
+      downloadMonthly.href = dataUrl;
+      downloadMonthly.style.display = "inline-block";
+
+      statusMonthly.textContent = "완료! 아래 PNG 다운로드 버튼을 눌러 저장하세요.";
+      btnMonthly.disabled = false;
+    }
+
+    btnMonthly.addEventListener("click", generateMonthlyImage);
+  </script>
+</body>
+</html>
